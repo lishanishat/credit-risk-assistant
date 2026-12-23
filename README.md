@@ -1,5 +1,7 @@
 # Credit Risk Assistant
 
+**Follow-up project:** [credit-model-replay](https://github.com/lishanishat/credit-model-replay) backtests this kind of model on later loans: out-of-time validation, calibration, cutoffs and delayed outcomes.
+
 A Streamlit app that takes a loan applicant's details and returns a LightGBM estimate of the probability of default, with notebooks for data cleaning and model comparison on LendingClub loans.
 
 > Originally built as a three-person class project with Joseph Salvador and Fenet Diriba ([original repo](https://github.com/a-jaa/flit)). The app, the saved model and most of the notebook code are the team's work. This fork rewrites the README and removes `issue_d` from the cleaning notebook's list of dropped columns; the notebooks have not been rerun since that change.
