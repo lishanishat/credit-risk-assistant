@@ -20,7 +20,7 @@ The saved model (`credit_risk_model.lgb`) is a small demo model trained on 1,115
 
 - **Source:** [LendingClub accepted loans, 2007–2018Q4](https://www.kaggle.com/datasets/wordsforthewise/lending-club) (Kaggle), 2,260,701 rows
 - The full file has 1,348,099 loans with a resolved outcome (fully paid, charged off or default), about 20% of them defaults
-- The results below use a sample of 89,857 resolved loans
+- The results below use a sample of 89,857 resolved loans: every 10th resolved loan from a partial copy of the file, none issued before 2014
 
 ## Method
 
@@ -34,7 +34,7 @@ The saved model (`credit_risk_model.lgb`) is a small demo model trained on 1,115
 
 ## Results
 
-Measured in December 2026 by retraining the three models with the notebook's settings on the 89,857-loan sample, with a stratified 70/30 split. These are fresh numbers, so they differ slightly from the table in `model_evaluation.ipynb`.
+Measured in December 2026 by retraining the three models with the notebook's settings on the 89,857-loan sample, with a stratified 70/30 split. These are fresh numbers, so they differ slightly from the table in `model_evaluation.ipynb`. The script that produced these results is not included in this repository.
 
 | Model | AUC-ROC | Precision (default) | Recall (default) | F1 | Threshold |
 |---|---|---|---|---|---|
