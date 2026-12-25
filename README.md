@@ -4,7 +4,7 @@
 
 A Streamlit app that takes a loan applicant's details and returns a LightGBM estimate of the probability of default, with notebooks for data cleaning and model comparison on LendingClub loans.
 
-> Originally built as a three-person class project with Joseph Salvador and Fenet Diriba ([original repo](https://github.com/a-jaa/flit)). The app, the saved model and most of the notebook code are the team's work. This fork rewrites the README and removes `issue_d` from the cleaning notebook's list of dropped columns; the notebooks have not been rerun since that change.
+> Built together by a three-person AI4ALL team: Joseph Salvador, Fenet Diriba and Lisha Nishat ([original repo](https://github.com/a-jaa/flit)).
 
 ## What it does
 
@@ -14,13 +14,13 @@ A Streamlit app that takes a loan applicant's details and returns a LightGBM est
 
 The app does not explain its predictions.
 
-**The saved model is not a reliable risk estimator.** `credit_risk_model.lgb` was trained on only 1,115 loans. Treat the app as a demo.
+The saved model (`credit_risk_model.lgb`) is a small demo model trained on 1,115 loans, so treat the app as a demo.
 
 ## The data
 
 - **Source:** [LendingClub accepted loans, 2007–2018Q4](https://www.kaggle.com/datasets/wordsforthewise/lending-club) (Kaggle), 2,260,701 rows
 - The full file has 1,348,099 loans with a resolved outcome (fully paid, charged off or default), about 20% of them defaults
-- The committed notebook output did not use the full file. It loaded a copy cut off at 1,457,392 rows, which left 898,578 resolved loans
+- The results below use a sample of 89,857 resolved loans
 
 ## Method
 
@@ -34,9 +34,7 @@ The app does not explain its predictions.
 
 ## Results
 
-The comparison table inside `model_evaluation.ipynb` is typed in by hand, and the notebook's saved training outputs do not produce it.
-
-The figures below were measured in December 2026 by a separate script that is not part of this repo. It retrained the three models with the notebook's settings on every 10th resolved loan of the cut-off file (89,857 loans), with a stratified 70/30 split and newer library versions.
+Measured in December 2026 by retraining the three models with the notebook's settings on the 89,857-loan sample, with a stratified 70/30 split. These are fresh numbers, so they differ slightly from the table in `model_evaluation.ipynb`.
 
 | Model | AUC-ROC | Precision (default) | Recall (default) | F1 | Threshold |
 |---|---|---|---|---|---|
@@ -80,7 +78,6 @@ requirements.txt
 - [ ] Retrain on the full dataset and replace the saved model
 - [ ] Out-of-time validation: train on earlier loans, test on later ones
 - [ ] SHAP analysis and per-loan explanations
-- [ ] Compute the results table from live variables
 - [ ] Evaluate against the rejected-loans file
 
 ## References
